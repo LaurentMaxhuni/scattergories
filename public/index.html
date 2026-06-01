@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Scattergories</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0eeea;
+  --card:#ffffff;
+  --card2:#f5f4f0;
+  --border:#e2dfd9;
+  --text:#1a1a1a;
+  --muted:#8e8e93;
+  --primary:#2563eb;
+  --primary-hover:#1d4ed8;
+  --accent:#059669;
+  --success:#10b981;
+  --warn:#d97706;
+  --danger:#dc2626;
+  --radius:10px;
+  --sm:6px;
+  --shadow:0 1px 3px rgba(0,0,0,.05);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100dvh;display:flex;align-items:center;justify-content:center;touch-action:manipulation;font-size:15px;line-height:1.5;font-weight:400}
+section{width:100%;max-width:900px;padding:16px;min-height:100dvh;display:flex;flex-direction:column}
+.hidden{display:none!important}
+h1{font-size:1.6rem;font-weight:800;margin-bottom:4px;letter-spacing:-.02em}
+h2{font-size:1.1rem;font-weight:700;margin-bottom:8px;color:var(--text)}
+p{color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 24px;border:none;border-radius:var(--radius);
+  font-size:.95rem;font-weight:600;cursor:pointer;
+  transition:all .15s;width:100%;text-decoration:none;
+  font-family:var(--font);
+}
+.btn:hover{opacity:.85}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:disabled{background:var(--border);color:var(--muted);cursor:not-allowed;transform:none;opacity:1}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:disabled{background:var(--border);color:var(--muted);cursor:not-allowed;transform:none;opacity:1}
+.btn-ghost{background:transparent;color:var(--text);border:2px solid var(--border)}
+.btn-ghost:hover{background:var(--card2);opacity:1}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.flex{display:flex;gap:12px;flex-wrap:wrap}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.grow{flex:1}
+.mt{margin-top:12px}
+.mb{margin-bottom:12px}
+.text-center{text-align:center}
+.text-muted{color:var(--muted)}
+.text-big{font-size:1.3rem;font-weight:700}
+.text-huge{font-size:2.8rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.gap-sm{gap:6px}
+
+/* Global inputs */
+input,select{
+  width:100%;padding:12px 14px;border:1.5px solid var(--border);
+  border-radius:var(--radius);background:var(--card);
+  color:var(--text);font-size:.95rem;font-family:var(--font);
+  outline:none;transition:border-color .15s;
+}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+input::placeholder{color:#c7c7cc}
+label{font-weight:600;margin-bottom:4px;display:block;font-size:.85rem;color:var(--text)}
+
+/* Letter tile — solid, no gradient */
+.letter-tile{
+  width:110px;height:110px;border-radius:16px;
+  background:var(--primary);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;font-weight:900;color:#fff;
+  margin:0 auto 12px;box-shadow:var(--shadow);
+}
+.letter-tile.small{width:70px;height:70px;font-size:2.4rem}
+
+/* Timer */
+.timer{
+  font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;
+  text-align:center;margin:6px 0;letter-spacing:1px;color:var(--text);
+}
+.timer.urgent{color:var(--danger)}
+.timer-label{text-align:center;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;margin-top:-4px;margin-bottom:12px}
+
+/* Player list */
+.player-list{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow-y:auto}
+.player-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px;background:var(--card2);border-radius:var(--sm);
+}
+.player-item .dot{width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0}
+.player-item .name{font-weight:600;font-size:.9rem}
+.player-item .badge{font-size:.65rem;background:var(--card);color:var(--muted);padding:2px 8px;border-radius:20px;margin-left:auto;border:1px solid var(--border)}
+
+/* Share card — no gradient */
+.share-card{background:var(--card);border:2px dashed var(--border);text-align:center;padding:24px}
+.share-card .room-code{font-size:3.5rem;font-weight:900;letter-spacing:10px;color:var(--primary);margin:8px 0}
+.share-card .share-link{font-size:.8rem;color:var(--muted);word-break:break-all;margin:8px 0 10px;background:var(--card2);padding:8px;border-radius:var(--sm)}
+
+/* Answer table (player input) */
+.answer-table{width:100%;border-collapse:collapse;border-radius:0}
+.answer-table td{padding:0;border-bottom:1px solid var(--border);vertical-align:middle}
+.answer-table tr:last-child td{border-bottom:none}
+.answer-table .at-label{padding:10px 14px;font-weight:600;font-size:.8rem;color:var(--muted);width:100px;background:var(--card2);text-transform:none;letter-spacing:0}
+.answer-table input{width:100%;padding:12px 14px;border:none;border-radius:0;background:transparent;font-size:.9rem;font-family:var(--font);color:var(--text);outline:none;box-shadow:none}
+.answer-table input:focus{background:rgba(37,99,235,.04);border:none;box-shadow:none}
+.answer-table input::placeholder{color:#c7c7cc}
+.answer-table tr:hover td.at-label{background:#edebe6}
+
+/* Results tables */
+.table-wrap{overflow-x:auto;margin:8px 0;border-radius:var(--radius);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{background:var(--card2);padding:8px 6px;text-align:left;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--border);font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+td{padding:6px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.ans-cell{font-size:.78rem;line-height:1.4}
+.ans-cell .ans{color:var(--text);font-weight:500}
+.ans-cell .pts{font-weight:700;font-size:.72rem}
+.ans-cell .pts.zero{color:var(--muted)}
+.ans-cell .pts.twenty{color:var(--primary)}
+.ans-cell .pts.ten{color:var(--accent)}
+.ans-cell .pts.five{color:var(--warn)}
+.pts-tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:.7rem;font-weight:700}
+.pts-tag.zero{background:#f0efeb;color:var(--muted)}
+.pts-tag.twenty{background:#dbeafe;color:#1d4ed8}
+.pts-tag.ten{background:#d1fae5;color:#065f46}
+.pts-tag.five{background:#fef3c7;color:#92400e}
+.total-cell{font-weight:800;font-size:1rem;color:var(--primary)}
+
+/* Leaderboard */
+.leaderboard{list-style:none}
+.leaderboard li{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-bottom:1px solid var(--border);
+}
+.leaderboard li:last-child{border-bottom:none}
+.leaderboard .rank{font-weight:800;font-size:1rem;color:var(--muted);width:28px;text-align:center}
+.leaderboard .rank.gold{color:#b8860b}
+.leaderboard .rank.silver{color:#8a8a8a}
+.leaderboard .rank.bronze{color:#a0522d}
+.leaderboard .lb-name{font-weight:600;flex:1}
+.leaderboard .lb-score{font-weight:700;font-size:1rem;color:var(--primary)}
+
+/* Submitted check — solid, clean */
+.checkmark{width:64px;height:64px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.8rem;color:#fff}
+
+/* Messages */
+.error-msg{background:#fef2f2;border:1px solid #fecaca;padding:10px 14px;border-radius:var(--sm);color:var(--danger);margin-bottom:12px;font-size:.9rem}
+.info-msg{background:#f0fdf4;border:1px solid #bbf7d0;padding:10px 14px;border-radius:var(--sm);color:var(--accent);margin-bottom:12px}
+
+/* Live table (host game) */
+#live-table-wrap{flex:1;min-height:0;overflow:auto}
+#live-table-wrap td,#live-table-wrap th{padding:5px 6px;text-align:center;white-space:nowrap;font-size:.78rem}
+#live-table-wrap th:first-child,#live-table-wrap td:first-child{text-align:left;position:sticky;left:0;z-index:2;background:var(--card)}
+#live-table-wrap th:first-child{z-index:3;background:var(--card2)}
+#live-table-wrap .live-cell{font-weight:600;font-size:.82rem;color:var(--accent)}
+#live-table-wrap .live-cell.empty{color:var(--muted);font-weight:400}
+#live-table-wrap .live-cell.pending{color:#d4d4d4}
+
+/* Scroll & centering */
+.scroll{flex:1;overflow-y:auto}
+.screen{padding:6px 0}
+.screen-center{display:flex;flex-direction:column;justify-content:center}
+
+/* Responsive */
+@media(max-width:480px){
+  section{padding:12px}
+  .letter-tile{width:90px;height:90px;font-size:2.8rem}
+  .letter-tile.small{width:60px;height:60px;font-size:2rem}
+  .timer{font-size:2.4rem}
+  .share-card .room-code{font-size:2.5rem;letter-spacing:8px}
+  /* host create fields stack on mobile naturally */
+  .text-huge{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HOST VIEW ============ -->
+<section id="host-section" class="hidden">
+
+  <!-- Host: Create Room -->
+  <div id="host-create" class="screen scroll screen-center">
+    <div class="text-center mb">
+      <h1>Scattergories</h1>
+      <p>Create a game room for your party</p>
+    </div>
+    <div class="card">
+      <div class="mb">
+        <label for="timer-custom">Timer (seconds)</label>
+        <input type="number" id="timer-custom" value="60" min="10" max="300" step="5">
+      </div>
+      <div class="mb">
+        <label for="rounds-custom">Number of Rounds</label>
+        <input type="number" id="rounds-custom" value="5" min="1" max="20">
+      </div>
+      <button class="btn btn-primary" id="btn-create-room">Create Room</button>
+    </div>
+  </div>
+
+  <!-- Host: Lobby -->
+  <div id="host-lobby" class="screen scroll screen-center hidden">
+    <div class="share-card card">
+      <p style="margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted)">Room Code</p>
+      <div class="room-code" id="host-room-code">----</div>
+      <div class="share-link" id="host-share-link"></div>
+      <button class="btn btn-ghost mt" id="btn-copy-link" style="padding:10px;font-size:.85rem">Copy Link</button>
+    </div>
+    <div class="card">
+      <div class="flex-between mb">
+        <h2 style="margin:0">Players <span id="player-count" class="text-muted">(0)</span></h2>
+        <button class="btn btn-accent" id="btn-roll-letter" style="width:auto;padding:12px 24px" disabled>Roll Letter</button>
+      </div>
+      <div class="player-list" id="host-player-list"></div>
+    </div>
+  </div>
+
+  <!-- Host: Game in progress -->
+  <div id="host-game" class="screen scroll hidden">
+    <div class="flex-between mb">
+      <span class="text-muted" style="font-size:.85rem">Round <span id="host-round-num">1</span>/<span id="host-total-rounds">5</span></span>
+      <span class="text-muted" style="font-size:.85rem">Room: <span id="host-room-code-game">----</span></span>
+    </div>
+    <div class="letter-tile" id="host-letter-display">A</div>
+    <div class="timer" id="host-timer">1:00</div>
+    <div class="timer-label">Time Remaining</div>
+    <div class="card" style="padding:12px;flex:1;min-height:0;display:flex;flex-direction:column">
+      <div class="flex-between mb">
+        <h2 style="margin:0;font-size:.9rem">Answers</h2>
+        <span id="sub-count" class="text-muted" style="font-size:.8rem">0/0 submitted</span>
+      </div>
+      <div class="table-wrap" id="live-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Host: Results -->
+  <div id="host-results" class="screen scroll hidden">
+    <div class="flex-between mb">
+      <h1 style="font-size:1.5rem">Round <span id="results-round">1</span> Results</h1>
+      <span class="letter-tile small" id="results-letter-tile">A</span>
+    </div>
+    <div class="card" style="padding:12px">
+      <h2 style="margin:0 0 8px;font-size:.9rem">Answers</h2>
+      <div class="table-wrap" id="results-table-wrap"></div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px">Leaderboard</h2>
+      <ul class="leaderboard" id="results-leaderboard"></ul>
+    </div>
+    <button class="btn btn-primary mt" id="btn-next-round">Next Round</button>
+    <button class="btn btn-ghost mt hidden" id="btn-new-game">Create New Game</button>
+  </div>
+</section>
+
+<!-- ============ PLAYER VIEW ============ -->
+<section id="player-section">
+
+  <!-- Player: Join -->
+  <div id="player-join" class="screen scroll screen-center">
+    <div class="text-center mb" style="margin-top:40px">
+      <h1>Scattergories</h1>
+      <p>Join a game room</p>
+    </div>
+    <div id="join-error" class="error-msg hidden"></div>
+    <div class="card">
+      <div class="mb">
+        <label for="join-code">Room Code</label>
+        <input type="text" id="join-code" placeholder="e.g. ABCD" maxlength="4" style="text-transform:uppercase;letter-spacing:4px;font-weight:700;text-align:center">
+      </div>
+      <div class="mb">
+        <label for="join-nickname">Your Nickname</label>
+        <input type="text" id="join-nickname" placeholder="Enter your name" maxlength="20">
+      </div>
+      <button class="btn btn-primary" id="btn-join-room">Join Room</button>
+    </div>
+  </div>
+
+  <!-- Player: Lobby -->
+  <div id="player-lobby" class="screen scroll screen-center hidden">
+    <div class="text-center mb" style="margin-top:40px">
+      <div class="letter-tile small" style="font-size:1.2rem;width:auto;height:auto;padding:16px 24px;border-radius:12px;background:var(--card2);box-shadow:none;color:var(--muted)">
+        Waiting for host to roll the letter…
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px">Players in Room</h2>
+      <div class="player-list" id="player-lobby-list"></div>
+    </div>
+  </div>
+
+  <!-- Player: Game (input form) -->
+  <div id="player-game" class="screen scroll hidden">
+    <div class="flex-between mb">
+      <span class="text-muted" style="font-size:.8rem">Room: <span id="player-room-code-game">----</span></span>
+      <span class="text-muted" style="font-size:.8rem">Round <span id="player-round-num">1</span></span>
+    </div>
+    <div class="letter-tile" id="player-letter-display">A</div>
+    <div class="timer" id="player-timer">1:00</div>
+    <div class="timer-label">Time Remaining</div>
+    <div id="answer-form">
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="answer-table">
+          <tbody>
+            <tr><td class="at-label">Country</td><td><input type="text" id="ans-country" placeholder="e.g. Canada" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">City</td><td><input type="text" id="ans-city" placeholder="e.g. Cairo" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Food</td><td><input type="text" id="ans-food" placeholder="e.g. Pizza" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Flower</td><td><input type="text" id="ans-flower" placeholder="e.g. Rose" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Animal</td><td><input type="text" id="ans-animal" placeholder="e.g. Elephant" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Thing</td><td><input type="text" id="ans-thing" placeholder="e.g. Telephone" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Brand</td><td><input type="text" id="ans-brand" placeholder="e.g. Nike" maxlength="40" autocomplete="off"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="btn btn-accent" id="btn-submit">Submit Answers</button>
+    </div>
+  </div>
+
+  <!-- Player: Submitted -->
+  <div id="player-submitted" class="screen scroll screen-center hidden">
+    <div class="text-center">
+      <div class="checkmark">&#10003;</div>
+      <h1 style="font-size:1.5rem">Answers Submitted!</h1>
+      <p>Waiting for the round to end…</p>
+      <div class="timer" id="player-wait-timer" style="font-size:2rem;margin-top:24px">0:00</div>
+      <div class="timer-label">Time Remaining</div>
+    </div>
+  </div>
+
+  <!-- Player: Results -->
+  <div id="player-results" class="screen scroll hidden">
+    <div class="text-center mb" style="margin-top:24px">
+      <h1>Round <span id="player-results-round">1</span> Results</h1>
+      <div class="letter-tile small" id="player-results-letter" style="margin:12px auto">A</div>
+    </div>
+    <div class="card">
+      <table id="player-results-table" style="min-width:auto">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Your Answer</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+        <tbody id="player-results-body"></tbody>
+      </table>
+      <div class="flex-between mt" style="padding-top:12px;border-top:2px solid var(--border)">
+        <span style="font-weight:700">Round Total</span>
+        <span class="total-cell" id="player-round-total">0</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:.95rem">Leaderboard</h2>
+      <ul class="leaderboard" id="player-results-lb"></ul>
+    </div>
+    <div class="text-center text-muted mt" id="player-waiting-msg">Waiting for host to start next round…</div>
+  </div>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
