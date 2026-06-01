@@ -111,6 +111,7 @@ label{font-weight:600;margin-bottom:4px;display:block;font-size:.85rem;color:var
 .answer-table input{width:100%;padding:12px 14px;border:none;border-radius:0;background:transparent;font-size:.9rem;font-family:var(--font);color:var(--text);outline:none;box-shadow:none}
 .answer-table input:focus{background:rgba(37,99,235,.04);border:none;box-shadow:none}
 .answer-table input::placeholder{color:#c7c7cc}
+.answer-table input.error{background:#fef2f2!important;border-bottom:2px solid var(--danger)!important}
 .answer-table tr:hover td.at-label{background:#edebe6}
 
 /* Results tables */
@@ -307,16 +308,17 @@ tr:last-child td{border-bottom:none}
       <div class="card" style="padding:0;overflow:hidden">
         <table class="answer-table">
           <tbody>
-            <tr><td class="at-label">Country</td><td><input type="text" id="ans-country" placeholder="e.g. Canada" maxlength="40" autocomplete="off"></td></tr>
-            <tr><td class="at-label">City</td><td><input type="text" id="ans-city" placeholder="e.g. Cairo" maxlength="40" autocomplete="off"></td></tr>
-            <tr><td class="at-label">Food</td><td><input type="text" id="ans-food" placeholder="e.g. Pizza" maxlength="40" autocomplete="off"></td></tr>
-            <tr><td class="at-label">Flower</td><td><input type="text" id="ans-flower" placeholder="e.g. Rose" maxlength="40" autocomplete="off"></td></tr>
-            <tr><td class="at-label">Animal</td><td><input type="text" id="ans-animal" placeholder="e.g. Elephant" maxlength="40" autocomplete="off"></td></tr>
-            <tr><td class="at-label">Thing</td><td><input type="text" id="ans-thing" placeholder="e.g. Telephone" maxlength="40" autocomplete="off"></td></tr>
-            <tr><td class="at-label">Brand</td><td><input type="text" id="ans-brand" placeholder="e.g. Nike" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Country</td><td><input type="text" id="ans-country" placeholder="Type your answer" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">City</td><td><input type="text" id="ans-city" placeholder="Type your answer" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Food</td><td><input type="text" id="ans-food" placeholder="Type your answer" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Flower</td><td><input type="text" id="ans-flower" placeholder="Type your answer" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Animal</td><td><input type="text" id="ans-animal" placeholder="Type your answer" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Thing</td><td><input type="text" id="ans-thing" placeholder="Type your answer" maxlength="40" autocomplete="off"></td></tr>
+            <tr><td class="at-label">Brand</td><td><input type="text" id="ans-brand" placeholder="Type your answer" maxlength="40" autocomplete="off"></td></tr>
           </tbody>
         </table>
       </div>
+      <div id="submit-error" class="error-msg hidden" style="margin-top:8px;margin-bottom:8px"></div>
       <button class="btn btn-accent" id="btn-submit">Submit Answers</button>
     </div>
   </div>

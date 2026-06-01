@@ -334,14 +334,46 @@
     this.value = this.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
   });
 
+  function showSubmitError(msg) {
+    let el = $('submit-error');
+    if (el) { el.textContent = msg; el.classList.remove('hidden'); }
+  }
+  function hideSubmitError() {
+    let el = $('submit-error');
+    if (el) el.classList.add('hidden');
+  }
+
   $('btn-submit').addEventListener('click', function () {
     if (state.hasSubmitted) return;
+    hideSubmitError();
+
+    let letter = state.letter;
     let answers = {};
-    CATEGORIES.forEach(c => {
-      answers[c] = $('ans-' + c).value.trim();
+    let hasError = false;
+
+    let vowels = ['a','e','i','o','u'];
+    CATEGORIES.forEach(function (c) {
+      let val = $('ans-' + c).value.trim();
+      answers[c] = val;
+      let input = $('ans-' + c);
+      input.classList.remove('error');
+      if (val && val[0].toUpperCase() !== letter) {
+        input.classList.add('error');
+        hasError = true;
+      } else if (val && val.length < 3) {
+        input.classList.add('error');
+        hasError = true;
+      } else if (val && /^([a-zA-Z])\1*$/.test(val)) {
+        input.classList.add('error');
+        hasError = true;
+      }
     });
 
-    // Allow empty answers - player can submit with blanks
+    if (hasError) {
+      showSubmitError('Each answer must be a real word starting with ' + letter + ' (min 3 characters).');
+      return;
+    }
+
     state.hasSubmitted = true;
     $('btn-submit').disabled = true;
     $('btn-submit').textContent = 'Submitting…';

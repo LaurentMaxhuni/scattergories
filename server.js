@@ -187,8 +187,16 @@ io.on('connection', (socket) => {
     if (!room.players[socket.id]) return;
     if (room.submissions[room.round][socket.id]) return;
 
+    const letter = room.letter;
     const clean = {};
-    CATEGORIES.forEach(c => { clean[c] = (answers[c] || '').trim(); });
+    CATEGORIES.forEach(c => {
+      const val = (answers[c] || '').trim();
+      if (val && (val[0].toUpperCase() !== letter || val.length < 3 || /^([a-zA-Z])\1*$/.test(val))) {
+        clean[c] = '';
+      } else {
+        clean[c] = val;
+      }
+    });
     room.submissions[room.round][socket.id] = clean;
 
     const count = Object.keys(room.submissions[room.round]).length;
